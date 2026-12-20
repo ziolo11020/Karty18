@@ -163,8 +163,6 @@
   </div>
 
   <script type="module">
-    
-    
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
     import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
     import {
@@ -172,11 +170,11 @@
     } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-database.js";
 
     import { WHITE_CARDS } from "./White.js";
-import { BLACK_CARDS } from "./Black.js";
-    const cleanWhiteCards = Array.from(new Set(WHITE_CARDS));
-const cleanBlackCards = Array.from(new Set(BLACK_CARDS));
+    import { BLACK_CARDS } from "./Black.js";
 
-    
+    const cleanWhiteCards = Array.from(new Set(WHITE_CARDS));
+    const cleanBlackCards = Array.from(new Set(BLACK_CARDS));
+
     const firebaseConfig = {
       apiKey: "AIzaSyBaUWlN1KeMtp9YGtROXfsfp1GwRpDrIdo",
       authDomain: "karty18-be6f2.firebaseapp.com",
@@ -187,8 +185,6 @@ const cleanBlackCards = Array.from(new Set(BLACK_CARDS));
       appId: "1:972766461420:web:b0fa4f89ff9a2932a0d4c9",
       measurementId: "G-T75RDDFYGT"
     };
-
-    
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -224,7 +220,7 @@ const cleanBlackCards = Array.from(new Set(BLACK_CARDS));
     };
 
     const drawCards = (deck, count) => {
-      const pool = deck.length >= count ? [...deck] : shuffle([...deck, ...WHITE_CARDS]);
+      const pool = deck.length >= count ? [...deck] : shuffle([...deck, ...cleanWhiteCards]);
       return { drawn: pool.slice(0, count), rest: pool.slice(count) };
     };
 
@@ -247,8 +243,8 @@ const cleanBlackCards = Array.from(new Set(BLACK_CARDS));
         round: 0,
         judgeUid: null,
         blackCard: "",
-        deck: shuffle(WHITE_CARDS),
-        blackDeck: shuffle(BLACK_CARDS),
+        deck: shuffle(cleanWhiteCards),
+        blackDeck: shuffle(cleanBlackCards),
         submissions: {},
         winnerUid: null,
         players: {
@@ -290,8 +286,8 @@ const cleanBlackCards = Array.from(new Set(BLACK_CARDS));
       const playerIds = Object.keys(latestRoom.players || {});
       if (playerIds.length < 2) return alert("Potrzeba co najmniej 2 graczy.");
 
-      let deck = shuffle(latestRoom.deck || WHITE_CARDS);
-      const blackDeck = shuffle(latestRoom.blackDeck || BLACK_CARDS);
+      let deck = shuffle(latestRoom.deck || cleanWhiteCards);
+      const blackDeck = shuffle(latestRoom.blackDeck || cleanBlackCards);
       const updates = {};
 
       for (const pid of playerIds) {
@@ -302,7 +298,7 @@ const cleanBlackCards = Array.from(new Set(BLACK_CARDS));
       }
 
       const judgeUid = playerIds[Math.floor(Math.random() * playerIds.length)];
-      const blackCard = blackDeck.pop() || BLACK_CARDS[0];
+      const blackCard = blackDeck.pop() || cleanBlackCards[0];
 
       updates.phase = "playing";
       updates.round = 1;
@@ -347,7 +343,9 @@ const cleanBlackCards = Array.from(new Set(BLACK_CARDS));
 
       const currentIdx = playerIds.indexOf(latestRoom.judgeUid);
       const nextJudgeUid = playerIds[(currentIdx + 1) % playerIds.length];
-      const nextBlack = blackDeck.length ? blackDeck.pop() : BLACK_CARDS[(latestRoom.round || 0) % BLACK_CARDS.length];
+      const nextBlack = blackDeck.length
+        ? blackDeck.pop()
+        : cleanBlackCards[(latestRoom.round || 0) % cleanBlackCards.length];
 
       updates.judgeUid = nextJudgeUid;
       updates.blackCard = nextBlack;
