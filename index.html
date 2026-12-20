@@ -1,179 +1,230 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Karty 18+ — Pokój</title>
-  <style>
-    :root {
-      --bg: #0f1115;
-      --panel: #181b22;
-      --card: #f5f5f7;
-      --card-dark: #090a0d;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #ef4444;
-      --accent-2: #22c55e;
-      --border: #2a2f3a;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
-    }
-    .wrap { max-width: 820px; margin: 0 auto; }
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    h1, h2, h3 { margin: 0 0 10px; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    input, button {
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      font-size: 15px;
-    }
-    input {
-      background: #101318;
-      color: var(--text);
-      flex: 1;
-      min-width: 140px;
-    }
-    button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.secondary { background: #2b313d; }
-    button.win { background: var(--accent-2); color: #08130b; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .black-card {
-      background: var(--card-dark);
-      color: #fff;
-      border: 1px solid #374151;
-      border-radius: 14px;
-      padding: 20px;
-      font-size: 20px;
-      line-height: 1.4;
-      margin: 12px 0;
-    }
-    .hand {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-    }
-    .white-card {
-      background: var(--card);
-      color: #111827;
-      border-radius: 12px;
-      padding: 14px;
-      min-height: 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-weight: 600;
-      cursor: pointer;
-      border: 3px solid transparent;
-    }
-    .white-card.selected { border-color: var(--accent); }
-    .submissions { display: grid; gap: 10px; margin-top: 10px; }
-    .sub-item {
-      background: #11141a;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .scores { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      background: #11141a;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 14px;
-    }
-    .muted { color: var(--muted); font-size: 14px; }
-    .status { color: #fbbf24; font-size: 14px; margin-top: 8px; }
-    .hidden { display: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karty 18+ — Pokój</title>
+
+<style>
+:root {
+  --bg:#0f1115;
+  --panel:#181b22;
+  --text:#f3f4f6;
+  --muted:#9ca3af;
+  --accent:#ef4444;
+  --green:#22c55e;
+  --border:#2a2f3a;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;padding:16px;
+  font-family:system-ui,sans-serif;
+  background:var(--bg);color:var(--text);
+}
+.wrap {max-width:820px;margin:auto}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;padding:16px;margin-bottom:14px;
+}
+h1,h2,h3 {margin:0 0 10px}
+.row {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,button {
+  border-radius:10px;border:1px solid var(--border);
+  padding:10px 14px;font-size:15px;
+}
+input {
+  background:#101318;color:var(--text);
+  flex:1;min-width:140px;
+}
+button {
+  background:var(--accent);color:white;
+  border:none;font-weight:600;cursor:pointer;
+}
+button.secondary {background:#2b313d}
+button.win {background:var(--green);color:#08130b}
+button:disabled {opacity:.45;cursor:not-allowed}
+.black-card {
+  background:#090a0d;color:white;
+  border:1px solid #374151;border-radius:14px;
+  padding:20px;font-size:20px;line-height:1.4;margin:12px 0;
+}
+.hand {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:10px;
+}
+.white-card {
+  background:#f5f5f7;color:#111827;
+  border-radius:12px;padding:14px;min-height:110px;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;font-weight:600;cursor:pointer;
+  border:3px solid transparent;
+}
+.white-card.selected {border-color:var(--accent)}
+.submissions {display:grid;gap:10px;margin-top:10px}
+.sub-item {
+  background:#11141a;border:1px solid var(--border);
+  border-radius:12px;padding:12px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;
+}
+.scores {display:flex;flex-wrap:wrap;gap:8px}
+.pill {
+  background:#11141a;border:1px solid var(--border);
+  border-radius:999px;padding:6px 12px;font-size:14px;
+}
+.muted {color:var(--muted);font-size:14px}
+.status {color:#fbbf24;font-size:14px;margin-top:8px;overflow-wrap:anywhere}
+.hidden {display:none!important}
+</style>
 </head>
+
 <body>
-  <div class="wrap">
-    <div class="panel">
-      <h1>Karty 18+</h1>
-      <div class="muted">Projekt Firebase: <code>karty18-be6f2</code> · Region: <code>europe-west1</code> · Tryb anonimowy</div>
-      <div id="authStatus" class="status">Łączenie z Firebase...</div>
+<div class="wrap">
+
+  <div class="panel">
+    <h1>Karty 18+</h1>
+    <div class="muted">
+      Projekt Firebase: <code>karty18-be6f2</code> · Region: <code>europe-west1</code>
     </div>
-
-    <div id="lobbyPanel" class="panel">
-      <h2>Dołącz lub utwórz pokój</h2>
-      <div class="row" style="margin-bottom: 10px;">
-        <input id="playerName" placeholder="Twój nick" maxlength="20" />
-        <input id="roomCode" placeholder="Kod pokoju (np. ABCD)" maxlength="6" style="text-transform:uppercase; max-width:160px;" />
-      </div>
-      <div class="row">
-        <button id="createRoomBtn">Utwórz pokój</button>
-        <button id="joinRoomBtn" class="secondary">Dołącz</button>
-      </div>
-    </div>
-
-    <div id="gamePanel" class="panel hidden">
-      <div class="row" style="justify-content: space-between;">
-        <div>
-          <strong>Pokój: <span id="roomLabel"></span></strong>
-          <div id="playersList" class="scores" style="margin-top: 8px;"></div>
-        </div>
-        <button id="startGameBtn" class="hidden">Start gry</button>
-      </div>
-
-      <hr style="border:0; border-top:1px solid var(--border); margin:16px 0;" />
-
-      <div id="roundInfo" class="muted">Czekanie na start...</div>
-      <div id="blackCard" class="black-card hidden"></div>
-
-      <div id="handSection" class="hidden">
-        <h3>Twoje karty (widzisz tylko Ty)</h3>
-        <div id="handGrid" class="hand"></div>
-        <div class="row" style="margin-top: 12px;">
-          <button id="submitCardBtn" disabled>Wyślij wybraną kartę</button>
-        </div>
-      </div>
-
-      <div id="submissionsSection" class="hidden">
-        <h3>Odpowiedzi w tej rundzie</h3>
-        <div id="submissionsList" class="submissions"></div>
-        <div class="row" style="margin-top: 12px;">
-          <button id="nextRoundBtn" class="secondary hidden">Następna runda (usuń karty i podaj dalej)</button>
-        </div>
-      </div>
+    <div id="authStatus" class="status">
+      Uruchamianie aplikacji...
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
-    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
-    import {
-      getDatabase, ref, set, get, update, onValue, runTransaction
-    } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-database.js";
+  <div id="lobbyPanel" class="panel">
+    <h2>Dołącz lub utwórz pokój</h2>
 
-    import { WHITE_CARDS } from "./White.js";
-    import { BLACK_CARDS } from "./Black.js";
+    <div class="row" style="margin-bottom:10px">
+      <input id="playerName" placeholder="Twój nick" maxlength="20">
+      <input id="roomCode" placeholder="Kod pokoju" maxlength="6"
+        style="text-transform:uppercase;max-width:160px">
+    </div>
 
-    const cleanWhiteCards = Array.from(new Set(WHITE_CARDS));
-    const cleanBlackCards = Array.from(new Set(BLACK_CARDS));
+    <div class="row">
+      <button id="createRoomBtn" disabled>Utwórz pokój</button>
+      <button id="joinRoomBtn" class="secondary" disabled>Dołącz</button>
+    </div>
+  </div>
+
+  <div id="gamePanel" class="panel hidden">
+
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <strong>Pokój: <span id="roomLabel"></span></strong>
+        <div id="playersList" class="scores" style="margin-top:8px"></div>
+      </div>
+      <button id="startGameBtn" class="hidden">Start gry</button>
+    </div>
+
+    <hr style="border:0;border-top:1px solid var(--border);margin:16px 0">
+
+    <div id="roundInfo" class="muted">Czekanie na start...</div>
+    <div id="blackCard" class="black-card hidden"></div>
+
+    <div id="handSection" class="hidden">
+      <h3>Twoje karty (widzisz tylko Ty)</h3>
+      <div id="handGrid" class="hand"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="submitCardBtn" disabled>Wyślij wybraną kartę</button>
+      </div>
+    </div>
+
+    <div id="submissionsSection" class="hidden">
+      <h3>Odpowiedzi w tej rundzie</h3>
+      <div id="submissionsList" class="submissions"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="nextRoundBtn" class="secondary hidden">
+          Następna runda
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script type="module">
+
+async function main() {
+
+  const authStatus = document.getElementById("authStatus");
+
+  const showError = (message) => {
+    authStatus.textContent = message;
+    authStatus.style.color = "#ef4444";
+  };
+
+  const showStatus = (message) => {
+    authStatus.textContent = message;
+    authStatus.style.color = "#fbbf24";
+  };
+
+  try {
+
+    showStatus("Ładowanie modułów Firebase...");
+
+    // ==========================================
+    // DYNAMICZNE ŁADOWANIE MODUŁÓW
+    // ==========================================
+
+    const [
+      firebaseApp,
+      firebaseAuth,
+      firebaseDatabase,
+      whiteModule,
+      blackModule
+    ] = await Promise.all([
+
+      import("https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js"),
+
+      import("https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js"),
+
+      import("https://www.gstatic.com/firebasejs/10.13.2/firebase-database.js"),
+
+      import("./White.js"),
+
+      import("./Black.js")
+
+    ]);
+
+    const { initializeApp } = firebaseApp;
+
+    const {
+      getAuth,
+      signInAnonymously
+    } = firebaseAuth;
+
+    const {
+      getDatabase,
+      ref,
+      set,
+      get,
+      update,
+      onValue,
+      runTransaction
+    } = firebaseDatabase;
+
+    const WHITE_CARDS = whiteModule.WHITE_CARDS;
+    const BLACK_CARDS = blackModule.BLACK_CARDS;
+
+    if (!Array.isArray(WHITE_CARDS) || !Array.isArray(BLACK_CARDS)) {
+      throw new Error("Nieprawidłowy format plików White.js lub Black.js");
+    }
+
+    if (!WHITE_CARDS.length || !BLACK_CARDS.length) {
+      throw new Error("Talia kart jest pusta.");
+    }
+
+    const cleanWhiteCards = [...new Set(WHITE_CARDS)];
+    const cleanBlackCards = [...new Set(BLACK_CARDS)];
+
+    showStatus("Moduły załadowane. Inicjalizacja Firebase...");
+
+    // ==========================================
+    // FIREBASE CONFIGURATION
+    // ==========================================
 
     const firebaseConfig = {
       apiKey: "AIzaSyBaUWlN1KeMtp9YGtROXfsfp1GwRpDrIdo",
@@ -189,159 +240,256 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
-    window.onerror = function(message, source, line, col, error) {
-  document.getElementById("authStatus").textContent =
-    "JS ERROR: " + message;
 
-  console.error(error);
-};
-
-window.onunhandledrejection = function(event) {
-  document.getElementById("authStatus").textContent =
-    "PROMISE ERROR: " + event.reason;
-
-  console.error(event.reason);
-};
-
-document.getElementById("authStatus").textContent =
-  "Firebase uruchomiony. Test logowania...";
     console.log("Firebase initialized");
-console.log("Project:", app.options.projectId);
-console.log("Database:", app.options.databaseURL);
-console.log("Auth:", auth);
-console.log("Database:", db);
+    console.log("Project:", app.options.projectId);
+    console.log("Database:", app.options.databaseURL);
+
+    // ==========================================
+    // VARIABLES
+    // ==========================================
 
     let uid = null;
     let currentRoom = null;
     let latestRoom = null;
     let selectedCard = null;
 
-    const authStatus = document.getElementById("authStatus");
     const lobbyPanel = document.getElementById("lobbyPanel");
     const gamePanel = document.getElementById("gamePanel");
 
-    onAuthStateChanged(auth, (user) => {
-  if (user) {
-    uid = user.uid;
+    // ==========================================
+    // DATABASE CONNECTION STATUS
+    // ==========================================
 
-    authStatus.textContent =
-      `Połączono anonimowo (ID: ${uid.slice(0, 6)}...)`;
+    onValue(ref(db, ".info/connected"), (snap) => {
 
-    authStatus.style.color = "#22c55e";
-  } else {
-    uid = null;
+      if (snap.val() === true) {
+        showStatus("Firebase: zalogowano i baza danych połączona.");
+        authStatus.style.color = "#22c55e";
+      } else {
+        showStatus("Logowanie zakończone. Łączenie z bazą danych...");
+      }
 
-    authStatus.textContent = "Brak zalogowanego użytkownika.";
-    authStatus.style.color = "#ef4444";
-  }
-}, (error) => {
-  console.error("Authentication error:", error);
+    }, (error) => {
+      showError("Błąd połączenia z bazą: " + error.message);
+      console.error("Database connection error:", error);
+    });
 
-  authStatus.textContent =
-    `Błąd Firebase Auth: ${error.code} – ${error.message}`;
-});
+    // ==========================================
+    // ANONYMOUS AUTHENTICATION
+    // ==========================================
 
-signInAnonymously(auth)
-  .then((result) => {
-    console.log("FIREBASE LOGIN OK:", result.user.uid);
-    authStatus.textContent = "Firebase: połączono!";
-    authStatus.style.color = "#22c55e";
-  })
-  .catch((err) => {
-    console.error("FIREBASE LOGIN ERROR:", err);
-    authStatus.textContent =
-      `Błąd: ${err.code} – ${err.message}`;
-    authStatus.style.color = "#ef4444";
-  });
+    showStatus("Logowanie anonimowe...");
+
+    const result = await signInAnonymously(auth);
+
+    uid = result.user.uid;
+
+    console.log("FIREBASE LOGIN OK:", uid);
+
+    // ==========================================
+    // SHUFFLE AND DRAW
+    // ==========================================
 
     const shuffle = (arr) => {
       const copy = [...arr];
+
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
+
       return copy;
     };
 
     const drawCards = (deck, count) => {
-      const pool = deck.length >= count ? [...deck] : shuffle([...deck, ...cleanWhiteCards]);
-      return { drawn: pool.slice(0, count), rest: pool.slice(count) };
+
+      const pool = deck.length >= count
+        ? [...deck]
+        : shuffle([...deck, ...cleanWhiteCards]);
+
+      return {
+        drawn: pool.slice(0, count),
+        rest: pool.slice(count)
+      };
     };
 
     function getCode() {
-      return document.getElementById("roomCode").value.trim().toUpperCase();
+      return document.getElementById("roomCode")
+        .value.trim().toUpperCase();
     }
 
     function getName() {
-      return document.getElementById("playerName").value.trim() || "Gracz";
+      return document.getElementById("playerName")
+        .value.trim() || "Gracz";
     }
 
-    document.getElementById("createRoomBtn").onclick = async () => {
-      if (!uid) return;
-      const code = getCode() || Math.random().toString(36).slice(2, 6).toUpperCase();
+    // ==========================================
+    // ERROR HANDLING FOR BUTTON ACTIONS
+    // ==========================================
+
+    async function safeAction(action) {
+      try {
+        await action();
+      } catch (error) {
+        console.error("Game operation error:", error);
+        alert("Błąd: " + error.message);
+      }
+    }
+
+    // ==========================================
+    // CREATE ROOM
+    // ==========================================
+
+    document.getElementById("createRoomBtn").onclick = () => safeAction(async () => {
+
+      if (!uid) throw new Error("Brak zalogowanego użytkownika.");
+
+      const code = getCode() ||
+        Math.random().toString(36).slice(2, 6).toUpperCase();
+
       const name = getName();
+
       const roomRef = ref(db, `rooms/${code}`);
+
       await set(roomRef, {
+
         hostUid: uid,
         phase: "lobby",
         round: 0,
         judgeUid: null,
         blackCard: "",
+
         deck: shuffle(cleanWhiteCards),
         blackDeck: shuffle(cleanBlackCards),
+
         submissions: {},
         winnerUid: null,
-        players: {
-          [uid]: { uid, name, score: 0, hand: [] }
-        }
-      });
-      enterRoom(code);
-    };
 
-    document.getElementById("joinRoomBtn").onclick = async () => {
-      if (!uid) return;
+        players: {
+          [uid]: {
+            uid,
+            name,
+            score: 0,
+            hand: []
+          }
+        }
+
+      });
+
+      enterRoom(code);
+
+    });
+
+    // ==========================================
+    // JOIN ROOM
+    // ==========================================
+
+    document.getElementById("joinRoomBtn").onclick = () => safeAction(async () => {
+
+      if (!uid) throw new Error("Brak zalogowanego użytkownika.");
+
       const code = getCode();
-      if (!code) return alert("Podaj kod pokoju.");
+
+      if (!code) {
+        alert("Podaj kod pokoju.");
+        return;
+      }
+
       const roomRef = ref(db, `rooms/${code}`);
       const snap = await get(roomRef);
-      if (!snap.exists()) return alert("Nie ma takiego pokoju.");
+
+      if (!snap.exists()) {
+        alert("Nie ma takiego pokoju.");
+        return;
+      }
+
+      const room = snap.val();
+
+      if (room.phase !== "lobby") {
+        alert("Ta gra już się rozpoczęła.");
+        return;
+      }
+
       const name = getName();
+
       await set(ref(db, `rooms/${code}/players/${uid}`), {
-        uid, name, score: 0, hand: []
+        uid,
+        name,
+        score: 0,
+        hand: []
       });
+
       enterRoom(code);
-    };
+
+    });
+
+    // ==========================================
+    // ENTER ROOM
+    // ==========================================
 
     function enterRoom(code) {
+
       currentRoom = code;
+
       lobbyPanel.classList.add("hidden");
       gamePanel.classList.remove("hidden");
+
       document.getElementById("roomLabel").textContent = code;
 
       onValue(ref(db, `rooms/${code}`), (snap) => {
-        if (!snap.exists()) return;
+
+        if (!snap.exists()) {
+          showError("Pokój nie istnieje.");
+          return;
+        }
+
         latestRoom = snap.val();
+
         renderRoom(latestRoom);
+
+      }, (error) => {
+        showError("Błąd odczytu pokoju: " + error.message);
+        console.error(error);
       });
+
     }
 
-    document.getElementById("startGameBtn").onclick = async () => {
+    // ==========================================
+    // START GAME
+    // ==========================================
+
+    document.getElementById("startGameBtn").onclick = () => safeAction(async () => {
+
       if (!latestRoom || latestRoom.hostUid !== uid) return;
+
       const playerIds = Object.keys(latestRoom.players || {});
-      if (playerIds.length < 2) return alert("Potrzeba co najmniej 2 graczy.");
+
+      if (playerIds.length < 2) {
+        alert("Potrzeba co najmniej 2 graczy.");
+        return;
+      }
 
       let deck = shuffle(latestRoom.deck || cleanWhiteCards);
       const blackDeck = shuffle(latestRoom.blackDeck || cleanBlackCards);
+
       const updates = {};
 
       for (const pid of playerIds) {
+
         const res = drawCards(deck, 5);
+
         deck = res.rest;
+
         updates[`players/${pid}/hand`] = res.drawn;
-        updates[`players/${pid}/score`] = latestRoom.players[pid].score || 0;
+        updates[`players/${pid}/score`] =
+          latestRoom.players[pid].score || 0;
+
       }
 
-      const judgeUid = playerIds[Math.floor(Math.random() * playerIds.length)];
+      const judgeUid =
+        playerIds[Math.floor(Math.random() * playerIds.length)];
+
       const blackCard = blackDeck.pop() || cleanBlackCards[0];
 
       updates.phase = "playing";
@@ -354,39 +502,70 @@ signInAnonymously(auth)
       updates.winnerUid = null;
 
       await update(ref(db, `rooms/${currentRoom}`), updates);
-    };
 
-    document.getElementById("submitCardBtn").onclick = async () => {
+    });
+
+    // ==========================================
+    // SUBMIT CARD
+    // ==========================================
+
+    document.getElementById("submitCardBtn").onclick = () => safeAction(async () => {
+
       if (!selectedCard || !latestRoom || uid === latestRoom.judgeUid) return;
+
+      if ((latestRoom.submissions || {})[uid]) return;
+
       await set(ref(db, `rooms/${currentRoom}/submissions/${uid}`), {
         uid,
         card: selectedCard
       });
-      selectedCard = null;
-      document.getElementById("submitCardBtn").disabled = true;
-    };
 
-    document.getElementById("nextRoundBtn").onclick = async () => {
+      selectedCard = null;
+
+      document.getElementById("submitCardBtn").disabled = true;
+
+    });
+
+    // ==========================================
+    // NEXT ROUND
+    // ==========================================
+
+    document.getElementById("nextRoundBtn").onclick = () => safeAction(async () => {
+
       if (!latestRoom || latestRoom.judgeUid !== uid) return;
+
       const players = latestRoom.players || {};
       const playerIds = Object.keys(players);
       const submissions = latestRoom.submissions || {};
+
       let deck = [...(latestRoom.deck || [])];
       const blackDeck = [...(latestRoom.blackDeck || [])];
+
       const updates = {};
 
       for (const [pid, sub] of Object.entries(submissions)) {
+
         const hand = [...(players[pid]?.hand || [])];
+
         const idx = hand.indexOf(sub.card);
+
         if (idx !== -1) hand.splice(idx, 1);
+
         const needed = Math.max(0, 5 - hand.length);
+
         const res = drawCards(deck, needed);
+
         deck = res.rest;
+
         updates[`players/${pid}/hand`] = [...hand, ...res.drawn];
+
       }
 
       const currentIdx = playerIds.indexOf(latestRoom.judgeUid);
-      const nextJudgeUid = playerIds[(currentIdx + 1) % playerIds.length];
+
+      const nextJudgeUid =
+        playerIds[(currentIdx + 1) % playerIds.length];
+
       const nextBlack = blackDeck.length
         ? blackDeck.pop()
         : cleanBlackCards[(latestRoom.round || 0) % cleanBlackCards.length];
@@ -401,23 +580,47 @@ signInAnonymously(auth)
       updates.phase = "playing";
 
       await update(ref(db, `rooms/${currentRoom}`), updates);
-    };
+
+    });
+
+    // ==========================================
+    // RENDER ROOM
+    // ==========================================
 
     function renderRoom(room) {
+
       const players = room.players || {};
       const playerIds = Object.keys(players);
+
       const isHost = room.hostUid === uid;
       const isJudge = room.judgeUid === uid;
 
       const playersList = document.getElementById("playersList");
-      playersList.innerHTML = playerIds.map((pid) => {
+
+      playersList.replaceChildren();
+
+      playerIds.forEach((pid) => {
+
         const p = players[pid];
+
+        const span = document.createElement("span");
+        span.className = "pill";
+
         const badge = pid === room.judgeUid ? " · ZACZYNA" : "";
-        return `<span class="pill">${p.name}: <strong>${p.score || 0}</strong>${badge}</span>`;
-      }).join("");
+
+        span.textContent =
+          `${p.name}: ${p.score || 0}${badge}`;
+
+        playersList.appendChild(span);
+
+      });
 
       const startBtn = document.getElementById("startGameBtn");
-      startBtn.classList.toggle("hidden", !(isHost && room.phase === "lobby"));
+
+      startBtn.classList.toggle(
+        "hidden",
+        !(isHost && room.phase === "lobby")
+      );
 
       const roundInfo = document.getElementById("roundInfo");
       const blackCardEl = document.getElementById("blackCard");
@@ -425,15 +628,21 @@ signInAnonymously(auth)
       const submissionsSection = document.getElementById("submissionsSection");
 
       if (room.phase === "lobby") {
+
         roundInfo.textContent = "Czekanie na hosta, aby rozpocząć grę...";
+
         blackCardEl.classList.add("hidden");
         handSection.classList.add("hidden");
         submissionsSection.classList.add("hidden");
+
         return;
       }
 
       const judgeName = players[room.judgeUid]?.name || "Ktoś";
-      roundInfo.textContent = `Runda ${room.round} · Zdanie zaczyna: ${judgeName}${isJudge ? " (Ty!)" : ""}`;
+
+      roundInfo.textContent =
+        `Runda ${room.round} · Zdanie zaczyna: ${judgeName}${isJudge ? " (Ty!)" : ""}`;
+
       blackCardEl.textContent = room.blackCard;
       blackCardEl.classList.remove("hidden");
 
@@ -441,70 +650,168 @@ signInAnonymously(auth)
       const mySub = subs[uid];
 
       if (!isJudge && !mySub) {
+
         handSection.classList.remove("hidden");
+
         const hand = players[uid]?.hand || [];
         const handGrid = document.getElementById("handGrid");
-        handGrid.innerHTML = "";
+
+        handGrid.replaceChildren();
+
         hand.forEach((card) => {
+
           const div = document.createElement("div");
-          div.className = "white-card" + (selectedCard === card ? " selected" : "");
+
+          div.className =
+            "white-card" + (selectedCard === card ? " selected" : "");
+
           div.textContent = card;
+
           div.onclick = () => {
+
             selectedCard = card;
+
             document.getElementById("submitCardBtn").disabled = false;
+
             renderRoom(room);
+
           };
+
           handGrid.appendChild(div);
+
         });
+
       } else {
+
         handSection.classList.add("hidden");
+
       }
 
       const subEntries = Object.values(subs);
+
       const expectedCount = Math.max(0, playerIds.length - 1);
-      const allSubmitted = expectedCount > 0 && subEntries.length >= expectedCount;
+
+      const allSubmitted =
+        expectedCount > 0 && subEntries.length >= expectedCount;
 
       if (allSubmitted || isJudge || room.winnerUid) {
+
         submissionsSection.classList.remove("hidden");
+
         const list = document.getElementById("submissionsList");
-        list.innerHTML = "";
+
+        list.replaceChildren();
 
         if (!allSubmitted && !room.winnerUid) {
-          list.innerHTML = `<div class="muted">Wysłano ${subEntries.length} / ${expectedCount} odpowiedzi...</div>`;
+
+          const info = document.createElement("div");
+          info.className = "muted";
+          info.textContent =
+            `Wysłano ${subEntries.length} / ${expectedCount} odpowiedzi...`;
+
+          list.appendChild(info);
+
         } else {
+
           subEntries.forEach((sub) => {
+
             const item = document.createElement("div");
             item.className = "sub-item";
-            const isWinner = room.winnerUid === sub.uid;
-            const winnerLabel = room.winnerUid
-              ? `<span class="pill">${players[sub.uid]?.name || "Gracz"}${isWinner ? " · WYGRANA" : ""}</span>`
-              : "";
 
-            item.innerHTML = `<div><strong>${sub.card}</strong></div>`;
+            const cardText = document.createElement("div");
+            const strong = document.createElement("strong");
+
+            strong.textContent = sub.card;
+
+            cardText.appendChild(strong);
+
             const right = document.createElement("div");
+
+            const isWinner = room.winnerUid === sub.uid;
+
             if (isJudge && !room.winnerUid) {
+
               const btn = document.createElement("button");
+
               btn.className = "win";
               btn.textContent = "Wybierz";
-              btn.onclick = async () => {
-                await runTransaction(ref(db, `rooms/${currentRoom}/players/${sub.uid}/score`), (s) => (s || 0) + 1);
-                await update(ref(db, `rooms/${currentRoom}`), { winnerUid: sub.uid });
-              };
+
+              btn.onclick = () => safeAction(async () => {
+
+                await runTransaction(
+                  ref(db, `rooms/${currentRoom}/players/${sub.uid}/score`),
+                  (s) => (s || 0) + 1
+                );
+
+                await update(
+                  ref(db, `rooms/${currentRoom}`),
+                  { winnerUid: sub.uid }
+                );
+
+              });
+
               right.appendChild(btn);
-            } else {
-              right.innerHTML = winnerLabel;
+
+            } else if (room.winnerUid) {
+
+              const label = document.createElement("span");
+
+              label.className = "pill";
+
+              label.textContent =
+                `${players[sub.uid]?.name || "Gracz"}${isWinner ? " · WYGRANA" : ""}`;
+              right.appendChild(label);
+
             }
+
+            item.appendChild(cardText);
             item.appendChild(right);
+
             list.appendChild(item);
+
           });
+
         }
 
         const nextBtn = document.getElementById("nextRoundBtn");
-        nextBtn.classList.toggle("hidden", !(isJudge && room.winnerUid));
+
+        nextBtn.classList.toggle(
+          "hidden",
+          !(isJudge && room.winnerUid)
+        );
+
       } else {
+
         submissionsSection.classList.add("hidden");
+
       }
+
     }
-  </script>
+
+    // APPLICATION READY
+
+    document.getElementById("createRoomBtn").disabled = false;
+    document.getElementById("joinRoomBtn").disabled = false;
+
+    console.log("APPLICATION READY");
+
+  } catch (error) {
+
+    console.error("APPLICATION ERROR:", error);
+
+    showError(
+      "BŁĄD: " + (error.code || "") + " " + error.message
+    );
+
+  }
+
+}
+
+main();
+
+</script>
 </body>
 </html>
+
+
+      
