@@ -163,12 +163,20 @@
   </div>
 
   <script type="module">
+    
+    
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
     import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
     import {
       getDatabase, ref, set, get, update, onValue, runTransaction
     } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-database.js";
 
+    import { WHITE_CARDS } from "./White.js";
+import { BLACK_CARDS } from "./Black.js";
+    const cleanWhiteCards = Array.from(new Set(WHITE_CARDS));
+const cleanBlackCards = Array.from(new Set(BLACK_CARDS));
+
+    
     const firebaseConfig = {
       apiKey: "AIzaSyBaUWlN1KeMtp9YGtROXfsfp1GwRpDrIdo",
       authDomain: "karty18-be6f2.firebaseapp.com",
@@ -180,23 +188,7 @@
       measurementId: "G-T75RDDFYGT"
     };
 
-    const BLACK_CARDS = [
-      "Najgorszy powód, dla którego spóźniłem się na randkę, to ___.",
-      "Na kolejnej domówce absolutnie zakazuję ___.",
-      "Lekarz spojrzał w wyniki i powiedział tylko: „___”.",
-      "Moja nowa czerwona flaga to ___.",
-      "Teściowa zapytała o plany na weekend, więc pokazałem jej ___.",
-      "W CV wpisałem biegłość w ___."
-    ];
-
-    const WHITE_CARDS = [
-      "nagrania z monitoringu", "kebab o 4:00 nad ranem", "udawanie że rozumiem kryptowaluty",
-      "zbyt pewny siebie wujek", "kac gigant", "przypadkowe wysłanie do złej grupy",
-      "brak zasięgu w kluczowym momencie", "tanie wino z Biedronki", "szczera rozmowa z lustrem",
-      "egzorcyzmy na raty", "nieudany powrót do byłego", "głośne chrupanie na pogrzebie",
-      "SMS wysłany do szefa", "sekretny folder w telefonie", "płacz w taksówce",
-      "drama na rodzinnym obiedzie", "kupno kota po wypłacie", "zagubiony but"
-    ];
+    
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
