@@ -114,11 +114,10 @@
   <div class="wrap">
     <div class="panel">
       <h1>Karty 18+</h1>
-      <div class="muted">Projekt Firebase: <code>karty18-be6f2</code> · Tryb anonimowy</div>
+      <div class="muted">Projekt Firebase: <code>karty18-be6f2</code> · Region: <code>europe-west1</code> · Tryb anonimowy</div>
       <div id="authStatus" class="status">Łączenie z Firebase...</div>
     </div>
 
-    <!-- Ekran startowy -->
     <div id="lobbyPanel" class="panel">
       <h2>Dołącz lub utwórz pokój</h2>
       <div class="row" style="margin-bottom: 10px;">
@@ -131,7 +130,6 @@
       </div>
     </div>
 
-    <!-- Pokój gry -->
     <div id="gamePanel" class="panel hidden">
       <div class="row" style="justify-content: space-between;">
         <div>
@@ -146,7 +144,6 @@
       <div id="roundInfo" class="muted">Czekanie na start...</div>
       <div id="blackCard" class="black-card hidden"></div>
 
-      <!-- Ręka gracza (tylko swoje 5 kart) -->
       <div id="handSection" class="hidden">
         <h3>Twoje karty (widzisz tylko Ty)</h3>
         <div id="handGrid" class="hand"></div>
@@ -155,7 +152,6 @@
         </div>
       </div>
 
-      <!-- Odpowiedzi do oceny -->
       <div id="submissionsSection" class="hidden">
         <h3>Odpowiedzi w tej rundzie</h3>
         <div id="submissionsList" class="submissions"></div>
@@ -173,14 +169,16 @@
       getDatabase, ref, set, get, update, onValue, runTransaction
     } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-database.js";
 
-    // UZUPEŁNIJ apiKey (oraz databaseURL, jeśli baza nie jest w us-central1)
     const firebaseConfig = {
-  apiKey: "WKLEJ_SWOJ_API_KEY",
-  authDomain: "karty18-be6f2.firebaseapp.com",
-  databaseURL: "https://karty18-be6f2-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "karty18-be6f2"
-};
-    
+      apiKey: "AIzaSyBaUWlN1KeMtp9YGtROXfsfp1GwRpDrIdo",
+      authDomain: "karty18-be6f2.firebaseapp.com",
+      databaseURL: "https://karty18-be6f2-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "karty18-be6f2",
+      storageBucket: "karty18-be6f2.firebasestorage.app",
+      messagingSenderId: "972766461420",
+      appId: "1:972766461420:web:b0fa4f89ff9a2932a0d4c9",
+      measurementId: "G-T75RDDFYGT"
+    };
 
     const BLACK_CARDS = [
       "Najgorszy powód, dla którego spóźniłem się na randkę, to ___.",
@@ -345,7 +343,6 @@
       const blackDeck = [...(latestRoom.blackDeck || [])];
       const updates = {};
 
-      // Usuń użyte karty i dobierz nowe do 5
       for (const [pid, sub] of Object.entries(submissions)) {
         const hand = [...(players[pid]?.hand || [])];
         const idx = hand.indexOf(sub.card);
@@ -409,7 +406,6 @@
       const subs = room.submissions || {};
       const mySub = subs[uid];
 
-      // Ręka gracza
       if (!isJudge && !mySub) {
         handSection.classList.remove("hidden");
         const hand = players[uid]?.hand || [];
@@ -430,7 +426,6 @@
         handSection.classList.add("hidden");
       }
 
-      // Odpowiedzi
       const subEntries = Object.values(subs);
       const expectedCount = Math.max(0, playerIds.length - 1);
       const allSubmitted = expectedCount > 0 && subEntries.length >= expectedCount;
@@ -450,10 +445,6 @@
             const winnerLabel = room.winnerUid
               ? `<span class="pill">${players[sub.uid]?.name || "Gracz"}${isWinner ? " · WYGRANA" : ""}</span>`
               : "";
-
-            const pickBtn = (isJudge && !room.winnerUid)
-              ? `<button class="win">Wybierz</button>`
-              : winnerLabel;
 
             item.innerHTML = `<div><strong>${sub.card}</strong></div>`;
             const right = document.createElement("div");
