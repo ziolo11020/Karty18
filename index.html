@@ -241,12 +241,18 @@ console.log("Database:", db);
     `Błąd Firebase Auth: ${error.code} – ${error.message}`;
 });
 
-signInAnonymously(auth).catch((error) => {
-  console.error("Sign-in error:", error);
-
-  authStatus.textContent =
-    `Błąd logowania: ${error.code} – ${error.message}`;
-});
+signInAnonymously(auth)
+  .then((result) => {
+    console.log("FIREBASE LOGIN OK:", result.user.uid);
+    authStatus.textContent = "Firebase: połączono!";
+    authStatus.style.color = "#22c55e";
+  })
+  .catch((err) => {
+    console.error("FIREBASE LOGIN ERROR:", err);
+    authStatus.textContent =
+      `Błąd: ${err.code} – ${err.message}`;
+    authStatus.style.color = "#ef4444";
+  });
 
     const shuffle = (arr) => {
       const copy = [...arr];
