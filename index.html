@@ -189,6 +189,22 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
+    window.onerror = function(message, source, line, col, error) {
+  document.getElementById("authStatus").textContent =
+    "JS ERROR: " + message;
+
+  console.error(error);
+};
+
+window.onunhandledrejection = function(event) {
+  document.getElementById("authStatus").textContent =
+    "PROMISE ERROR: " + event.reason;
+
+  console.error(event.reason);
+};
+
+document.getElementById("authStatus").textContent =
+  "Firebase uruchomiony. Test logowania...";
     console.log("Firebase initialized");
 console.log("Project:", app.options.projectId);
 console.log("Database:", app.options.databaseURL);
