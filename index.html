@@ -189,6 +189,11 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
+    console.log("Firebase initialized");
+console.log("Project:", app.options.projectId);
+console.log("Database:", app.options.databaseURL);
+console.log("Auth:", auth);
+console.log("Database:", db);
 
     let uid = null;
     let currentRoom = null;
@@ -200,15 +205,32 @@
     const gamePanel = document.getElementById("gamePanel");
 
     onAuthStateChanged(auth, (user) => {
-      if (user) {
-        uid = user.uid;
-        authStatus.textContent = `Połączono anonimowo (ID: ${uid.slice(0, 6)}...)`;
-      }
-    });
+  if (user) {
+    uid = user.uid;
 
-    signInAnonymously(auth).catch((err) => {
-      authStatus.textContent = `Błąd logowania anonimowego: ${err.message}`;
-    });
+    authStatus.textContent =
+      `Połączono anonimowo (ID: ${uid.slice(0, 6)}...)`;
+
+    authStatus.style.color = "#22c55e";
+  } else {
+    uid = null;
+
+    authStatus.textContent = "Brak zalogowanego użytkownika.";
+    authStatus.style.color = "#ef4444";
+  }
+}, (error) => {
+  console.error("Authentication error:", error);
+
+  authStatus.textContent =
+    `Błąd Firebase Auth: ${error.code} – ${error.message}`;
+});
+
+signInAnonymously(auth).catch((error) => {
+  console.error("Sign-in error:", error);
+
+  authStatus.textContent =
+    `Błąd logowania: ${error.code} – ${error.message}`;
+});
 
     const shuffle = (arr) => {
       const copy = [...arr];
