@@ -210,7 +210,25 @@ async function main() {
     } = firebaseDatabase;
 
     const WHITE_CARDS = whiteModule.WHITE_CARDS;
-    const BLACK_CARDS = blackModule.BLACK_CARDS;
+const BLACK_CARDS = blackModule.BLACK_CARDS;
+
+console.log("WHITE MODULE:", whiteModule);
+console.log("BLACK MODULE:", blackModule);
+
+console.log("WHITE TYPE:", Array.isArray(WHITE_CARDS));
+console.log("BLACK TYPE:", Array.isArray(BLACK_CARDS));
+
+console.log("WHITE LENGTH:", WHITE_CARDS?.length);
+console.log("BLACK LENGTH:", BLACK_CARDS?.length);
+
+if (!Array.isArray(WHITE_CARDS) || !Array.isArray(BLACK_CARDS)) {
+    throw new Error(
+        "Błąd talii: WHITE=" +
+        typeof WHITE_CARDS +
+        ", BLACK=" +
+        typeof BLACK_CARDS
+    );
+}
 
     if (!Array.isArray(WHITE_CARDS) || !Array.isArray(BLACK_CARDS)) {
       throw new Error("Nieprawidłowy format plików White.js lub Black.js");
