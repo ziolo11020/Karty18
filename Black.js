@@ -1,4 +1,4 @@
-const BLACK_CARDS = [
+export const BLACK_CARDS = [
   // Imprezy, kac i patostreamy (1–40)
   "Najgorszy powód, dla którego spóźniłem się na randkę, to ___.",
   "Na kolejnej domówce absolutnie zakazuję ___.",
