@@ -1,4 +1,4 @@
-const WHITE_CARDS = [
+export const WHITE_CARDS = [
   // Imprezy, kac i używki (1–120)
   "kebab o 4:00 nad ranem", "tanie wino z Biedronki", "kac gigant", "zjazd po trzech kieliszkach",
   "płacz w taksówce", "zgubiony but na parkiecie", "nieudany powrót do byłego", "SMS wysłany do szefa po północy",
